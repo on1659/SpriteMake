@@ -17,6 +17,7 @@ if __package__:
     from .vendor.sprite_gen.recolor import (
         _bake_variant_exact, _bake_variant_tolerance, _passthrough_report,
     )
+    from .vendor.sprite_gen.measured_matte import measured_matte as _measured_matte
 else:
     # Also support loading this single module for local QA without sys.path edits.
     import importlib.util
@@ -28,8 +29,15 @@ else:
     _bake_variant_exact = _vendor._bake_variant_exact
     _bake_variant_tolerance = _vendor._bake_variant_tolerance
     _passthrough_report = _vendor._passthrough_report
+    _matte_spec = importlib.util.spec_from_file_location(
+        "spritemake_vendored_matte", Path(__file__).parent / "vendor/sprite_gen/measured_matte.py"
+    )
+    _matte = importlib.util.module_from_spec(_matte_spec)
+    _matte_spec.loader.exec_module(_matte)
+    _measured_matte = _matte.measured_matte
 
 UPSTREAM_REVISION = "3dc080aa8faa8b5a6dfe865b1247c047761f8fd1"
+MATTE_REVISION = "2e60c68b54c1008ee411c211f4dbe4dddcf55016"
 MAX_PIXELS = 64 * 1024 * 1024
 
 
@@ -205,6 +213,16 @@ def _chroma(image, spec):
         "alphaNeverIncreased": True, "despillAlgorithm": "near-key dominant-channel clamp"}
 
 
+def _matte(image, spec):
+    if spec != "measured":
+        raise ValueError('matte must be "measured"')
+    try:
+        image, stats = _measured_matte(image)
+    except SystemExit as exc:  # upstream signals refusal with SystemExit
+        raise ValueError(str(exc)) from None
+    return image, {"operation": "measured-matte", "upstreamRevision": MATTE_REVISION, **stats}
+
+
 def process_frames(root: Path, recipe: dict, contract: dict) -> tuple[Image.Image, dict]:
     """Extract fixed rects and place them by explicit reference anchors.
 
@@ -215,7 +233,7 @@ def process_frames(root: Path, recipe: dict, contract: dict) -> tuple[Image.Imag
     """
     if not isinstance(recipe, dict) or recipe.get("schemaVersion") != 1 or type(recipe.get("schemaVersion")) is not int:
         raise ValueError("recipe schemaVersion must be integer 1")
-    unknown = set(recipe) - {"schemaVersion", "frames", "scale", "chroma", "recolor", "pixelGrid",
+    unknown = set(recipe) - {"schemaVersion", "frames", "scale", "chroma", "matte", "recolor", "pixelGrid",
                              "contract", "inputs", "provenance"}
     if unknown:
         raise ValueError(f"unsupported recipe fields: {sorted(unknown)}")
@@ -280,6 +298,11 @@ def process_frames(root: Path, recipe: dict, contract: dict) -> tuple[Image.Imag
         image = image.crop((x, y, x + fw, y + fh))
         source_bbox = _bbox(image)
         transforms = []
+        if recipe.get("chroma") is not None and recipe.get("matte") is not None:
+            raise ValueError("use either chroma or matte, not both")
+        if recipe.get("matte") is not None:
+            image, measurement = _matte(image, recipe["matte"])
+            transforms.append(measurement)
         if recipe.get("chroma") is not None:
             image, measurement = _chroma(image, recipe["chroma"])
             transforms.append(measurement)

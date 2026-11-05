@@ -199,6 +199,19 @@ class SpritePipelineTests(unittest.TestCase):
                 self.assertEqual(result.getpixel((2, 3))[3], 0)
             self.assertEqual((root / "source/ground.png").read_bytes(), before)
 
+    def test_measured_matte_keys_unrecognised_flat_background(self):
+        ops = self.ops()
+        image = Image.new("RGBA", (48, 48), (118, 160, 70, 255))  # muted yellow-green, not a pure key
+        image.paste((200, 40, 40, 255), (16, 16, 32, 32))
+        result, report = ops._matte(image, "measured")
+        self.assertEqual(report["operation"], "measured-matte")
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        self.assertEqual(result.getpixel((24, 24)), (200, 40, 40, 255))
+        with self.assertRaises(ValueError):
+            ops._matte(image, "auto")
+        with self.assertRaises(ValueError):  # a background with no subject is refused, not passed
+            ops._matte(Image.new("RGBA", (48, 48), (118, 160, 70, 255)), "measured")
+
     def test_bake_publishes_bound_contract_pending_reviews_and_offline_tools(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

@@ -10,5 +10,17 @@
     "Replaced sprite_gen._deps import with direct numpy import.",
     "Removed CLI, file I/O, and engine dependencies."
   ],
-  "scope": "Offline RGB palette transforms only; no providers, authentication, network, or image generation."
+  "scope": "Offline RGB palette transforms and measured flat-background matte only; no providers, authentication, network, or image generation.",
+  "additionalSources": [
+    {
+      "source": "sprite_gen/frames/measured_matte.py",
+      "file": "measured_matte.py",
+      "revision": "2e60c68b54c1008ee411c211f4dbe4dddcf55016",
+      "tag": "v3.15.0",
+      "upstreamSourceSha256": "6f861055f0b782d0177d9e33132f4a17daeb2388ae0626c9a72a680849e893de",
+      "modifications": [
+        "Replaced sprite_gen._deps import with direct numpy import; function bodies unchanged."
+      ]
+    }
+  ]
 }

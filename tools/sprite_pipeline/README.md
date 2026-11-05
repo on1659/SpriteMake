@@ -2,8 +2,8 @@
 
 Turn existing PNGs into fixed-grid SpriteMake candidates, color variants and
 portable review tools. No generation provider, login, API key or server is used.
-`vendor/sprite_gen/` contains pinned recolor helpers from sprite-gen 2.44.0;
-other processing and adapters are local. See its LICENSE, NOTICE and provenance.
+`vendor/sprite_gen/` contains pinned recolor helpers from sprite-gen 2.44.0 and
+the measured background matte from sprite-gen 3.15.0; other processing and adapters are local. See its LICENSE, NOTICE and provenance.
 
 Use Python 3.11+ in an isolated environment:
 
@@ -75,6 +75,11 @@ Optional transforms, applied before shared scaling:
   near-key pixels. `despill:true` applies a conservative near-key dominant-channel
   clamp. This is not the complete upstream unmix engine. Native alpha is
   preserved by default. Review subject colors and edges after chroma processing.
+- `matte: "measured"` removes a flat background of any colour (muted green,
+  off-cyan, grey, gradient, drop shadow, dark edge strips) by measuring it from
+  the image border, then unmixes a 2 px edge. Refuses when no flat background is
+  found or nothing of a subject would remain. Cannot be combined with `chroma`.
+  Vendored unchanged from sprite-gen 3.15.0; the report records upstream stats.
 - `recolor` applies all replacements simultaneously, preserving alpha and
   geometry. Alpha values **greater than** alphaThreshold are eligible. Tolerance
   mode uses a max-channel radius, nearest squared RGB distance, then map order
