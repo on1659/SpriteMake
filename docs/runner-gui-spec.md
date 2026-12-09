@@ -37,7 +37,7 @@ still create a complete batch, prompt, contract, and review checklist.
 
 - Remote/public hosting, shared accounts, multi-user access, or a cloud queue.
 - Asking for, scraping, proxying, exporting, or storing ChatGPT access tokens.
-- Claiming that a ChatGPT subscription guarantees `gpt-image-2`, image-tool
+- Claiming that a ChatGPT subscription guarantees `gpt-image-2.6-sunburst`, image-tool
   availability, image quota, or a particular output model.
 - Automatically approving visual QA or writing approval states from the agent.
 - Changing game-project assets directly.
@@ -54,7 +54,7 @@ keeps the SpriteMake HTTP server on `127.0.0.1`. Stdio reduces network exposure;
 it is not a production-support guarantee.
 
 Official Codex image-generation documentation describes an interactive
-`$imagegen` flow using built-in `gpt-image-2` and consuming ordinary Codex
+`$imagegen` flow using built-in `gpt-image-2.6-sunburst` and consuming ordinary Codex
 usage limits. It does not promise that this tool is exposed to every arbitrary
 App Server client turn or provide a stable PNG artifact-return contract. Treat
 that App Server path as a capability to discover at runtime, not a promise in
@@ -295,7 +295,7 @@ fallback.
 - An imported candidate has SHA-256 provenance, starts as unapproved, appears
   in the existing QA flow, and requires `asset_gate.py` to reach `final/`.
 - No release claim says the subscription guarantees image generation or
-  `gpt-image-2` unless Slice 0 establishes the exact supported contract.
+  `gpt-image-2.6-sunburst` unless Slice 0 establishes the exact supported contract.
 
 ## 9. Open decisions to resolve during Slice 0
 
@@ -315,6 +315,6 @@ fallback.
 This design is constrained by the official [Codex App Server documentation](https://developers.openai.com/docs/app-server): it supports rich-client
 authentication, thread/turn streaming, managed ChatGPT login, and rate-limit
 reads; its default local transport is stdio. The official [Codex image-generation documentation](https://learn.chatgpt.com/docs/image-generation)
-describes `$imagegen`, built-in `gpt-image-2`, and Codex usage consumption.
+describes `$imagegen`, built-in `gpt-image-2.6-sunburst`, and Codex usage consumption.
 Neither source establishes a guaranteed image-artifact path for this custom
 client, so the capability spike remains a release gate.

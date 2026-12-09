@@ -10,11 +10,11 @@ $ErrorActionPreference = "Stop"
 $generationTarget = @"
 Generation Target:
 - Provider: OpenAI Images API
-- Required image model: gpt-image-2
-- Use gpt-image-2 for image generation or editing.
+- Required image model: gpt-image-2.6-sunburst
+- Use gpt-image-2.6-sunburst for image generation or editing.
 - Do not silently substitute another image model.
 - SpriteMake does not store API keys or call the API directly; this model requirement is guaranteed only by a strict external generation step.
-- Codex direct keyless generation may be used for convenience, but its model is not forced or verified as gpt-image-2.
+- Codex direct keyless generation may be used for convenience, but its model is not forced or verified as gpt-image-2.6-sunburst.
 "@
 
 function Get-InputPrompt {
@@ -34,7 +34,7 @@ function Get-InputPrompt {
 }
 
 function Test-HasGenerationTarget([string]$Text) {
-  return $Text -match "Generation Target:" -and $Text -match "Required image model:\s*gpt-image-2"
+  return $Text -match "Generation Target:" -and $Text -match "Required image model:\s*gpt-image-2.6-sunburst"
 }
 
 function Add-GenerationTarget([string]$Text) {
@@ -53,11 +53,11 @@ $inputPrompt = Get-InputPrompt
 
 if ($CheckOnly) {
   if (Test-HasGenerationTarget $inputPrompt) {
-    Write-Host "[ OK ] prompt already contains gpt-image-2 generation target"
+    Write-Host "[ OK ] prompt already contains gpt-image-2.6-sunburst generation target"
     exit 0
   }
 
-  Write-Host "[FAIL] prompt is missing gpt-image-2 generation target" -ForegroundColor Red
+  Write-Host "[FAIL] prompt is missing gpt-image-2.6-sunburst generation target" -ForegroundColor Red
   exit 1
 }
 

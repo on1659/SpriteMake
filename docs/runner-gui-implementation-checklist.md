@@ -80,4 +80,4 @@ Allowed: “Connects to locally managed Codex/ChatGPT login and prepares sprite
 production jobs without storing an API key.”
 
 Forbidden until verified: “Works with every ChatGPT subscription,” “uses
-gpt-image-2,” or “always generates images from the web UI.”
+gpt-image-2.6-sunburst,” or “always generates images from the web UI.”

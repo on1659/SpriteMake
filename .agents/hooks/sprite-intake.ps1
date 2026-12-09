@@ -3,7 +3,7 @@
 
   [string]$BatchId = "",
 
-  [ValidateSet("pending", "codex", "codex-setup", "gpt-image-2")]
+  [ValidateSet("pending", "codex", "codex-setup", "gpt-image-2.6-sunburst")]
   [string]$Mode = "codex",
 
   [string]$GameProjectRoot = "",
@@ -130,12 +130,12 @@ Write-Host "- API key: not used, not stored"
 Write-Host "- Generation mode: $Mode"
 
 if ($Mode -eq "codex") {
-  Write-Host "- Codex direct: use the Codex image generation tool; model is not forced or verified as gpt-image-2"
+  Write-Host "- Codex direct: use the Codex image generation tool; model is not forced or verified as gpt-image-2.6-sunburst"
   Write-Host "- Save or reference the generated attempt under generated/ before QA"
 } elseif ($Mode -eq "codex-setup") {
   Write-Host "- Codex setup-only: no image generation requested"
 } else {
-  Write-Host "- Required image model for strict external generation: gpt-image-2"
+  Write-Host "- Required image model for strict external generation: gpt-image-2.6-sunburst"
 }
 
 if ($Mode -eq "pending") {

@@ -11,8 +11,8 @@ Use this for every batch where Codex generated source attempts but did not norma
 - Explicitly not performed: crop, resize, frame assembly, recolor, background removal, QA/gates, final promotion, game-path copy
 
 ## Generation Provenance
-- Mode: unverified Codex direct generation | strict external gpt-image-2
-- Model claim: never call an unverified direct result gpt-image-2
+- Mode: unverified Codex direct generation | strict external gpt-image-2.6-sunburst
+- Model claim: never call an unverified direct result gpt-image-2.6-sunburst
 - Generated root: output/{batch-id}/generated/
 
 ## Style References

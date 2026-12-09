@@ -124,7 +124,7 @@ per-asset contract from `templates/asset-contract-template.json`; use
 `tools/runner/asset_gate.py` to validate and atomically promote an approved
 candidate. This workflow remains local and never stores an API key.
 
-It also writes the strict `gpt-image-2` generation target and SpriteMake output paths into `PROMPT.md`.
+It also writes the strict `gpt-image-2.6-sunburst` generation target and SpriteMake output paths into `PROMPT.md`.
 
 If `-Mode` is omitted, it defaults to keyless Codex direct generation:
 
@@ -132,7 +132,7 @@ If `-Mode` is omitted, it defaults to keyless Codex direct generation:
 codex
 ```
 
-Use `-Mode gpt-image-2` for strict external generation, `-Mode codex-setup` for setup-only work, or `-Mode pending` to print the standard choice question.
+Use `-Mode gpt-image-2.6-sunburst` for strict external generation, `-Mode codex-setup` for setup-only work, or `-Mode pending` to print the standard choice question.
 
 ## prompt-inject.ps1
 
@@ -154,11 +154,11 @@ Check only:
 .\.agents\hooks\prompt-inject.ps1 -InputPath .\output\demo\REQUESTS.md -CheckOnly
 ```
 
-This hook injects the required `gpt-image-2` `Generation Target` block. It is a SpriteMake-local helper; Codex must call it or use templates/mockup that already include the same block.
+This hook injects the required `gpt-image-2.6-sunburst` `Generation Target` block. It is a SpriteMake-local helper; Codex must call it or use templates/mockup that already include the same block.
 
 ## generation-choice.ps1
 
-Use this when the user asks to make/draw/generate a sprite or image but does not say whether they want Codex direct generation, strict external `gpt-image-2` generation, or setup-only work.
+Use this when the user asks to make/draw/generate a sprite or image but does not say whether they want Codex direct generation, strict external `gpt-image-2.6-sunburst` generation, or setup-only work.
 
 ```powershell
 .\.agents\hooks\generation-choice.ps1
@@ -172,8 +172,8 @@ Short version:
 
 This prints the standard Korean choice prompt:
 
-- Codex direct: generate with Codex image tooling without API keys; model is not forced or verified as `gpt-image-2`
-- Strict `gpt-image-2`: prepare the prompt, then the user directly enters it into ChatGPT web or another external generation environment
+- Codex direct: generate with Codex image tooling without API keys; model is not forced or verified as `gpt-image-2.6-sunburst`
+- Strict `gpt-image-2.6-sunburst`: prepare the prompt, then the user directly enters it into ChatGPT web or another external generation environment
 - Codex setup-only: folder/MD/prompt/manifest/QA/preview setup only
 
 

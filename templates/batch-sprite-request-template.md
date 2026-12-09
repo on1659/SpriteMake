@@ -10,8 +10,8 @@ Default generation target:
 
 ```text
 Provider: OpenAI Images API
-Required image model: gpt-image-2
-Codex direct mode: allowed for keyless convenience, but model is not forced or verified as gpt-image-2
+Required image model: gpt-image-2.6-sunburst
+Codex direct mode: allowed for keyless convenience, but model is not forced or verified as gpt-image-2.6-sunburst
 ```
 
 ## Batch Overview
@@ -23,7 +23,7 @@ Batch Sprite Production Request:
 - Game / project:
 - Game project root:
 - Generation provider: OpenAI Images API
-- Required image model: gpt-image-2
+- Required image model: gpt-image-2.6-sunburst
 - Scene or feature:
 - Shared gameplay purpose:
 - Shared visual direction:
@@ -61,7 +61,7 @@ Asset:
 - ID:
 - Asset role:
 - Generation provider: OpenAI Images API
-- Required image model: gpt-image-2
+- Required image model: gpt-image-2.6-sunburst
 - Target file path:
 - Source/reference path:
 - Accepted base path / SHA-256 (animated characters):
@@ -94,8 +94,8 @@ Asset:
 
 ```text
 Batch Rules:
-- Use `gpt-image-2` for image generation/editing requests.
-- Do not silently substitute another image model. If `gpt-image-2` is required but cannot be selected or verified, explain this and ask once whether to continue as `unverified Codex direct generation` stored only under `generated/`; stop only if the user declines or does not answer.
+- Use `gpt-image-2.6-sunburst` for image generation/editing requests.
+- Do not silently substitute another image model. If `gpt-image-2.6-sunburst` is required but cannot be selected or verified, explain this and ask once whether to continue as `unverified Codex direct generation` stored only under `generated/`; stop only if the user declines or does not answer.
 - Keep shared style, camera angle, outline weight, lighting, and in-game scale consistent across every asset.
 - Do not change any target path after generation starts.
 - Do not change grid, row order, column order, or anchor contract per asset unless the batch request is updated.

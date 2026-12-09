@@ -1899,7 +1899,7 @@
             <select id="intakeMode" name="mode">
               <option value="codex">Codex 생성 handoff</option>
               <option value="codex-setup">세팅만</option>
-              <option value="gpt-image-2">엄격 외부 gpt-image-2</option>
+              <option value="gpt-image-2.6-sunburst">엄격 외부 gpt-image-2.6-sunburst</option>
               <option value="pending">나중에 선택</option>
             </select>
           </div>
@@ -2108,7 +2108,7 @@
     const stateMeta = {
       "needs-scaffold": { label: "초기 세팅 필요", meaning: "batch 폴더와 기본 문서가 더 필요합니다.", tone: "red", progress: 8 },
       "needs-prompt": { label: "프롬프트 필요", meaning: "생성에 넣을 PROMPT.md 내용을 준비해야 합니다.", tone: "red", progress: 14 },
-      "needs-prompt-inject": { label: "모델 블록 보강", meaning: "gpt-image-2 생성 대상 블록을 프롬프트에 넣어야 합니다.", tone: "red", progress: 22 },
+      "needs-prompt-inject": { label: "모델 블록 보강", meaning: "gpt-image-2.6-sunburst 생성 대상 블록을 프롬프트에 넣어야 합니다.", tone: "red", progress: 22 },
       "needs-refine": { label: "문서 보강 필요", meaning: "REQUESTS.md와 PROMPT.md에 경로, grid/cell, anchor, Y축 기준선을 채워야 합니다.", tone: "amber", progress: 34 },
       "prompt-ready": { label: "생성 준비 완료", meaning: "외부 생성 화면에 붙여 넣을 프롬프트가 준비된 상태입니다.", tone: "blue", progress: 48 },
       "qa-needed": { label: "검수 필요", meaning: "generated PNG의 크기, 투명도, bbox, anchor를 확인해야 합니다.", tone: "violet", progress: 62 },

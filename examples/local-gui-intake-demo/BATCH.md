@@ -8,7 +8,7 @@ a documentation-only demo, not production art.
 ## Target
 
 - Target game path: `Assets/Sprites/Creatures/dragon-rider.png`
-- Required external generation target: `gpt-image-2`
+- Required external generation target: `gpt-image-2.6-sunburst`
 - Local Codex generation status: unverified until QA
 - Status: `prompted`
 

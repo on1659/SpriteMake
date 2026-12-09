@@ -1245,7 +1245,7 @@
             <ul>
               <li>원문 요청 보존</li>
               <li>누락된 runtime 조건 기본값 보강</li>
-              <li><code>gpt-image-2</code> copy-ready prompt 생성</li>
+              <li><code>gpt-image-2.6-sunburst</code> copy-ready prompt 생성</li>
             </ul>
           </article>
           <article class="fit-card">
@@ -1286,7 +1286,7 @@
             </div>
             <div class="machine-state">
               <strong>Prompt Ready</strong>
-              <span><code>gpt-image-2</code>용 copy-ready prompt 준비</span>
+              <span><code>gpt-image-2.6-sunburst</code>용 copy-ready prompt 준비</span>
             </div>
             <div class="machine-state">
               <strong>Generated</strong>
@@ -1499,7 +1499,7 @@ ELSE keep in generated/ and write regeneration notes</code></pre>
           bullets: [
             "sprite-intake hook으로 output/{name}-{timestamp}를 만든다.",
             "PROMPT.md, BATCH.md, REQUESTS.md, MANIFEST.md, QA.md를 준비한다.",
-            "생성 방식이 애매하면 Codex setup-only 또는 외부 gpt-image-2를 한 번만 묻는다."
+            "생성 방식이 애매하면 Codex setup-only 또는 외부 gpt-image-2.6-sunburst를 한 번만 묻는다."
           ],
           code: ".\\.agents\\hooks\\sprite-intake.ps1 -Request \"불/얼음 드래곤 스프라이트 만들어줘\""
         },
@@ -1518,16 +1518,16 @@ ELSE keep in generated/ and write regeneration notes</code></pre>
         },
         {
           title: "Prompt ready",
-          sub: "외부 gpt-image-2용 프롬프트를 만든다",
-          tags: ["gpt-image-2", "prompt"],
+          sub: "외부 gpt-image-2.6-sunburst용 프롬프트를 만든다",
+          tags: ["gpt-image-2.6-sunburst", "prompt"],
           heading: "SpriteMake는 API를 호출하지 않는다",
           text: "SpriteMake의 규칙상 API key를 저장하거나 직접 생성 API를 호출하지 않는다. 대신 외부 생성 화면에 붙여 넣을 수 있는 copy-ready prompt를 만든다.",
           bullets: [
-            "Generation Target 블록에 gpt-image-2 요구를 넣는다.",
+            "Generation Target 블록에 gpt-image-2.6-sunburst 요구를 넣는다.",
             "다른 모델로 조용히 대체하지 말라는 조건을 포함한다.",
             "mockup.html을 거치지 않았다면 prompt-inject hook으로 보강한다."
           ],
-          code: "Generation Target:\n- Provider: OpenAI Images API\n- Required image model: gpt-image-2\n- Do not silently substitute another image model."
+          code: "Generation Target:\n- Provider: OpenAI Images API\n- Required image model: gpt-image-2.6-sunburst\n- Do not silently substitute another image model."
         },
         {
           title: "PNG arrives",

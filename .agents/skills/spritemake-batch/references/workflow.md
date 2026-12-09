@@ -10,7 +10,7 @@ Each asset should document:
 
 - asset ID
 - generation path: Codex direct or strict external generation
-- required image model for strict external generation: gpt-image-2
+- required image model for strict external generation: gpt-image-2.6-sunburst
 - Codex direct model guarantee: unverified
 - gameplay role
 - target asset path

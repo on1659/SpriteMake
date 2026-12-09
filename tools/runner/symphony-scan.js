@@ -200,7 +200,7 @@ function scanBatch(outputRoot, batchName) {
   const qaFailed = canonical.count > 0 || reports?.count > 0 ? qa.failed : legacy?.fail ? 1 : 0;
   const qaPending = canonical.count > 0 || reports?.count > 0 ? qa.pending : 0;
   const hasPrompt = Boolean(files["PROMPT.md"].trim());
-  const hasGenerationTarget = hasPattern(files["PROMPT.md"], /Required image model:\s*gpt-image-2/i);
+  const hasGenerationTarget = hasPattern(files["PROMPT.md"], /Required image model:\s*gpt-image-2.6-sunburst/i);
   const hasGrid = hasPattern(allText, /(Grid columns|Grid:|grid columns|columns and rows|Cell size|cell size)/i);
   const hasAnchor = hasPattern(allText, /(Contact anchor|contact anchor|Anchor:|anchor:)/i);
   const hasBaseline = hasPattern(allText, /(Y-axis|Y baseline|baseline|source plane)/i);
@@ -209,7 +209,7 @@ function scanBatch(outputRoot, batchName) {
   const blockers = [];
   if (requiredDocs.length) blockers.push(`missing docs: ${requiredDocs.join(", ")}`);
   if (requiredDirs.length) blockers.push(`missing folders: ${requiredDirs.join(", ")}`);
-  if (hasPrompt && !hasGenerationTarget) blockers.push("PROMPT.md lacks required gpt-image-2 generation target");
+  if (hasPrompt && !hasGenerationTarget) blockers.push("PROMPT.md lacks required gpt-image-2.6-sunburst generation target");
   if (hasPrompt && !hasGrid) blockers.push("grid/cell contract is not explicit");
   if (hasPrompt && !hasAnchor) blockers.push("contact anchor is not explicit");
   if (hasPrompt && !hasBaseline) blockers.push("Y-axis baseline/source plane is not explicit");
@@ -227,10 +227,10 @@ function scanBatch(outputRoot, batchName) {
   // rather than a reason to hide the real final-review state.
   } else if (!hasPrompt && finalPng === 0) {
     state = "needs-prompt"; priority = 1;
-    nextAction = "Create PROMPT.md with a copy-ready gpt-image-2 prompt and SpriteMake output contract.";
+    nextAction = "Create PROMPT.md with a copy-ready gpt-image-2.6-sunburst prompt and SpriteMake output contract.";
   } else if (!hasGenerationTarget && finalPng === 0) {
     state = "needs-prompt-inject"; priority = 1;
-    nextAction = "Run prompt-inject.ps1 to add the required gpt-image-2 generation target.";
+    nextAction = "Run prompt-inject.ps1 to add the required gpt-image-2.6-sunburst generation target.";
   } else if (finalPng === 0 && (!hasGrid || !hasAnchor || !hasBaseline || !hasTargetPath || hasPlaceholders)) {
     state = "needs-refine"; priority = 2;
     nextAction = "Refine REQUESTS.md and PROMPT.md with target path, grid/cell, contact anchor, and Y-axis baseline/source plane.";
@@ -242,7 +242,7 @@ function scanBatch(outputRoot, batchName) {
     nextAction = "All structured checks are promotion-eligible; run the local asset gate to atomically promote the approved candidate into final/.";
   } else if (generatedPng === 0 && finalPng === 0) {
     state = "prompt-ready"; priority = 3;
-    nextAction = "Use PROMPT.md with Codex direct image generation or an external gpt-image-2 environment; put received PNGs under generated/.";
+    nextAction = "Use PROMPT.md with Codex direct image generation or an external gpt-image-2.6-sunburst environment; put received PNGs under generated/.";
   } else if (generatedPng > 0 && finalPng === 0) {
     state = "qa-needed"; priority = 2;
     nextAction = "Inspect generated PNG size, alpha, grid, per-cell bbox, anchor, baseline, manifest, and preview playback.";

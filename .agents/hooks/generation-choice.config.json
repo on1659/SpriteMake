@@ -2,23 +2,23 @@
   "name": "spritemake-generation-choice",
   "intended_timing": "when_user_requests_sprite_or_image_creation_without_specifying_generation_path",
   "script": ".agents/hooks/generation-choice.ps1",
-  "purpose": "Ask whether the user wants keyless Codex direct generation, strict external gpt-image-2 generation, or setup-only SpriteMake scaffolding.",
-  "strict_unavailable_behavior": "If the user requests strict gpt-image-2 but the active tool cannot select or verify it, call generation-choice.ps1 -StrictUnavailable. Ask once whether to proceed as unverified Codex direct generation under generated/. Do not silently substitute or automatically refuse.",
+  "purpose": "Ask whether the user wants keyless Codex direct generation, strict external gpt-image-2.6-sunburst generation, or setup-only SpriteMake scaffolding.",
+  "strict_unavailable_behavior": "If the user requests strict gpt-image-2.6-sunburst but the active tool cannot select or verify it, call generation-choice.ps1 -StrictUnavailable. Ask once whether to proceed as unverified Codex direct generation under generated/. Do not silently substitute or automatically refuse.",
   "choices": [
     {
       "id": "codex",
       "label": "Codex direct generation",
-      "meaning": "Create the SpriteMake batch and use Codex's built-in image generation without API keys; model selection is not user-selectable or verified as gpt-image-2."
+      "meaning": "Create the SpriteMake batch and use Codex's built-in image generation without API keys; model selection is not user-selectable or verified as gpt-image-2.6-sunburst."
     },
     {
       "id": "gpt_image_2_external",
-      "label": "Strict gpt-image-2 external generation",
-      "meaning": "Create the gpt-image-2 prompt; the user must paste it into ChatGPT web or another external generation environment."
+      "label": "Strict gpt-image-2.6-sunburst external generation",
+      "meaning": "Create the gpt-image-2.6-sunburst prompt; the user must paste it into ChatGPT web or another external generation environment."
     },
     {
       "id": "codex_setup",
       "label": "Codex setup only",
-      "meaning": "Create folders, markdown request docs, gpt-image-2 prompt, manifest, QA, and preview tool; do not generate the image."
+      "meaning": "Create folders, markdown request docs, gpt-image-2.6-sunburst prompt, manifest, QA, and preview tool; do not generate the image."
     }
   ],
   "note": "This documents the desired prompt-time behavior for SpriteMake agents. Codex must follow AGENTS.md or call this hook; this file alone does not make the Codex runtime execute hooks automatically."

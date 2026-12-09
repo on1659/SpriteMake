@@ -7,7 +7,7 @@
 Generate a strict game sprite atlas for a mountable dragon with two readable
 elemental variants: fire and ice. Use clean, game-usable fantasy sprite art;
 keep the rider area visually clear but do not add a rider. Required generation
-target: **gpt-image-2**.
+target: **gpt-image-2.6-sunburst**.
 
 Canvas must be exactly `512×256` pixels: 4 columns × 2 rows, each cell exactly
 `128×128`; no gutters and no outer padding. Row 0 is fire idle frames 0–3.

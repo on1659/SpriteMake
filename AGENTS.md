@@ -6,9 +6,9 @@ SpriteMake is a sprite production setup workspace.
 
 It is not an image-generation API client. Do not store API keys here.
 
-Default image generation requests should target OpenAI `gpt-image-2`, but SpriteMake only records that requirement in prompts/docs. It does not call the API directly.
+Default image generation requests should target OpenAI `gpt-image-2.6-sunburst`, but SpriteMake only records that requirement in prompts/docs. It does not call the API directly.
 
-For keyless convenience, Codex may use its built-in image generation tool after the batch prompt is prepared. That path does not use API keys, but it also cannot force or verify `gpt-image-2`. Treat Codex-generated images as unverified attempts under `generated/` until QA passes.
+For keyless convenience, Codex may use its built-in image generation tool after the batch prompt is prepared. That path does not use API keys, but it also cannot force or verify `gpt-image-2.6-sunburst`. Treat Codex-generated images as unverified attempts under `generated/` until QA passes.
 
 The purpose is to prepare game-usable sprite batches through:
 
@@ -144,9 +144,9 @@ Never add API keys to:
 
 Do not write instructions that require SpriteMake itself to call image-generation APIs.
 
-It is fine to write prompts for external generation tools. Those prompts should require `gpt-image-2` unless the user explicitly says otherwise.
+It is fine to write prompts for external generation tools. Those prompts should require `gpt-image-2.6-sunburst` unless the user explicitly says otherwise.
 
-For Codex direct generation, keep the same sprite contract, but do not claim the generated image is verified `gpt-image-2`.
+For Codex direct generation, keep the same sprite contract, but do not claim the generated image is verified `gpt-image-2.6-sunburst`.
 
 When a prompt was not produced by `mockup.html` or a template that already includes `Generation Target`, run `.agents/hooks/prompt-inject.ps1` before handing it to a generation step.
 
@@ -156,7 +156,7 @@ When the user asks to make, draw, generate, or create a sprite/image and does no
 
 1. First capture the natural-language request with `.agents/hooks/sprite-intake.ps1`.
 2. Let the hook infer a safe `output/{name}-{yyyyMMdd-HHmmss}/` folder and write `PROMPT.md`.
-3. Use Codex direct image generation unless the user asks for strict `gpt-image-2` or setup-only work.
+3. Use Codex direct image generation unless the user asks for strict `gpt-image-2.6-sunburst` or setup-only work.
 
 Example:
 
@@ -171,11 +171,11 @@ If a choice is still needed, ask:
 
 1. Codex로 바로 생성
    - API key 없이 이 Codex 세션의 이미지 생성 기능으로 바로 시도합니다.
-   - 모델을 gpt-image-2로 강제하거나 검증하지는 못합니다.
+   - 모델을 gpt-image-2.6-sunburst로 강제하거나 검증하지는 못합니다.
    - 결과물은 generated/의 검수 대상 시안으로 보고, QA 통과 전에는 final/로 옮기지 않습니다.
 
-2. gpt-image-2 엄격 생성
-   - 제가 gpt-image-2용 프롬프트를 만들어드립니다.
+2. gpt-image-2.6-sunburst 엄격 생성
+   - 제가 gpt-image-2.6-sunburst용 프롬프트를 만들어드립니다.
    - 실제 이미지는 ChatGPT 웹이나 API key가 있는 외부 생성 화면에 직접 입력해야 합니다.
    - 이 프로젝트에는 API key를 저장하거나 사용하지 않습니다.
 
@@ -188,14 +188,14 @@ If a choice is still needed, ask:
 
 You may print the same text with `.agents/hooks/generation-choice.ps1`.
 
-If the user chooses Codex direct, prepare the batch artifacts, use the prepared prompt with Codex image generation, and keep the result in or referenced from `generated/` for QA. If the user chooses strict `gpt-image-2`, use `PROMPT.md` as the copy-ready prompt and explain that they must paste it into ChatGPT web or another external generation environment. If the user chooses Codex setup-only, stop after the SpriteMake artifacts are ready.
+If the user chooses Codex direct, prepare the batch artifacts, use the prepared prompt with Codex image generation, and keep the result in or referenced from `generated/` for QA. If the user chooses strict `gpt-image-2.6-sunburst`, use `PROMPT.md` as the copy-ready prompt and explain that they must paste it into ChatGPT web or another external generation environment. If the user chooses Codex setup-only, stop after the SpriteMake artifacts are ready.
 
 ### Strict model unavailable: ask before direct generation
 
-If a user explicitly requires `gpt-image-2` but the current image tool cannot select or verify that model, do not silently substitute it and do not automatically refuse the whole batch. State the limitation, then ask once:
+If a user explicitly requires `gpt-image-2.6-sunburst` but the current image tool cannot select or verify that model, do not silently substitute it and do not automatically refuse the whole batch. State the limitation, then ask once:
 
 ```text
-현재 도구에서는 gpt-image-2를 고정하거나 검증할 수 없습니다.
+현재 도구에서는 gpt-image-2.6-sunburst를 고정하거나 검증할 수 없습니다.
 결과를 `unverified Codex direct generation`으로만 기록하고 `generated/`에만 보관하는 조건으로 생성할까요?
 ```
 
@@ -328,7 +328,7 @@ Do this:
 2. Create `BATCH.md`, `REQUESTS.md`, `MANIFEST.md`, and `QA.md`.
 3. Use the batch and resource templates.
 4. If the asset is animated, prepare manifest notes and an animation preview tool path.
-5. Make copy-ready prompts requiring `gpt-image-2` for strict external generation, not API calls.
+5. Make copy-ready prompts requiring `gpt-image-2.6-sunburst` for strict external generation, not API calls.
 6. For Codex direct generation, document that the model is unverified and keep outputs in `generated/` until QA.
 7. Keep target game paths explicit.
 

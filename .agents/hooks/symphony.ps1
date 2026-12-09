@@ -352,7 +352,7 @@ function New-BatchStatus([System.IO.DirectoryInfo]$BatchDir, [string]$ProjectRoo
   $qaArtifactCount = Get-CountByPattern $qaDir "*"
   $promptVariantCount = Get-CountByPattern $promptsDir "*.md"
 
-  $hasGenerationTarget = Test-ContainsPattern $promptText "Required image model:\s*gpt-image-2"
+  $hasGenerationTarget = Test-ContainsPattern $promptText "Required image model:\s*gpt-image-2.6-sunburst"
   $hasGrid = Test-ContainsPattern $allText "(Grid columns|Grid:|grid columns|columns and rows|Cell size|cell size)"
   $hasAnchor = Test-ContainsPattern $allText "(Contact anchor|contact anchor|Anchor:|anchor:)"
   $hasBaseline = Test-ContainsPattern $allText "(Y-axis|Y baseline|baseline|source plane)"
@@ -404,7 +404,7 @@ function New-BatchStatus([System.IO.DirectoryInfo]$BatchDir, [string]$ProjectRoo
   $blockers = @()
   if ($missingDocs.Count -gt 0) { $blockers += "missing docs: $($missingDocs -join ', ')" }
   if ($missingDirs.Count -gt 0) { $blockers += "missing folders: $($missingDirs -join ', ')" }
-  if ($hasPrompt -and -not $hasGenerationTarget) { $blockers += "PROMPT.md lacks required gpt-image-2 generation target" }
+  if ($hasPrompt -and -not $hasGenerationTarget) { $blockers += "PROMPT.md lacks required gpt-image-2.6-sunburst generation target" }
   if ($hasPrompt -and -not $hasGrid) { $blockers += "grid/cell contract is not explicit" }
   if ($hasPrompt -and -not $hasAnchor) { $blockers += "contact anchor is not explicit" }
   if ($hasPrompt -and -not $hasBaseline) { $blockers += "Y-axis baseline/source plane is not explicit" }
@@ -425,7 +425,7 @@ function New-BatchStatus([System.IO.DirectoryInfo]$BatchDir, [string]$ProjectRoo
   } elseif (-not $hasPrompt -and $finalPngCount -eq 0) {
     $state = "needs-prompt"
     $priority = 1
-    $nextAction = "Create PROMPT.md with a copy-ready gpt-image-2 prompt and SpriteMake output contract."
+    $nextAction = "Create PROMPT.md with a copy-ready gpt-image-2.6-sunburst prompt and SpriteMake output contract."
   } elseif (-not $hasGenerationTarget -and $finalPngCount -eq 0) {
     $state = "needs-prompt-inject"
     $priority = 1
@@ -445,7 +445,7 @@ function New-BatchStatus([System.IO.DirectoryInfo]$BatchDir, [string]$ProjectRoo
   } elseif ($generatedPngCount -eq 0 -and $finalPngCount -eq 0) {
     $state = "prompt-ready"
     $priority = 3
-    $nextAction = "Use PROMPT.md with Codex direct image generation for keyless convenience, or with an external gpt-image-2 environment for strict model control; put received PNGs under generated/."
+    $nextAction = "Use PROMPT.md with Codex direct image generation for keyless convenience, or with an external gpt-image-2.6-sunburst environment for strict model control; put received PNGs under generated/."
   } elseif ($generatedPngCount -gt 0 -and $finalPngCount -eq 0) {
     $state = "qa-needed"
     $priority = 2

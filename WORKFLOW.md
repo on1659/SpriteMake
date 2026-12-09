@@ -71,9 +71,9 @@ State meanings:
 
 - `needs-scaffold`: required SpriteMake docs or folders are missing.
 - `needs-prompt`: `PROMPT.md` is missing or empty.
-- `needs-prompt-inject`: `PROMPT.md` exists but lacks the required `gpt-image-2` generation target.
+- `needs-prompt-inject`: `PROMPT.md` exists but lacks the required `gpt-image-2.6-sunburst` generation target.
 - `needs-refine`: target path, grid/cell, contact anchor, Y-axis baseline/source plane, or placeholder fields need attention.
-- `prompt-ready`: the prompt can be used with Codex direct generation for keyless convenience, or in an external `gpt-image-2` environment for strict model control; SpriteMake still does not call the API.
+- `prompt-ready`: the prompt can be used with Codex direct generation for keyless convenience, or in an external `gpt-image-2.6-sunburst` environment for strict model control; SpriteMake still does not call the API.
 - `qa-needed`: generated PNGs exist under `generated/` and need inspection.
 - `needs-regeneration`: QA records a failure; keep attempts in `generated/`.
 - `mixed-review`: `final/` contains PNGs but QA also records failures.

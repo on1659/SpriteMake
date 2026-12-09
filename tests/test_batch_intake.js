@@ -15,7 +15,7 @@ test("batch intake creates a safe SpriteMake scaffold without a key", () => {
     assert.ok(fs.existsSync(path.join(result.batchRoot, "PROMPT.md")));
     assert.ok(fs.existsSync(path.join(result.batchRoot, "generated")));
     assert.ok(fs.existsSync(path.join(result.batchRoot, "contracts")));
-    assert.match(fs.readFileSync(path.join(result.batchRoot, "PROMPT.md"), "utf8"), /gpt-image-2/);
+    assert.match(fs.readFileSync(path.join(result.batchRoot, "PROMPT.md"), "utf8"), /gpt-image-2.6-sunburst/);
     assert.doesNotMatch(fs.readFileSync(path.join(result.batchRoot, "PROMPT.md"), "utf8"), /sk-[a-z]/i);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });

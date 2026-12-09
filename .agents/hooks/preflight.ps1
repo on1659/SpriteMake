@@ -158,17 +158,17 @@ $promptHook = Join-Path $ProjectRoot ".agents\hooks\prompt-inject.ps1"
 if (Test-Path -LiteralPath $promptHook) {
   $sample = "Create a transparent sprite atlas."
   $hooked = $sample | powershell -NoProfile -ExecutionPolicy Bypass -File $promptHook
-  if ($hooked -match "Required image model:\s*gpt-image-2") {
-    Pass "prompt hook injects gpt-image-2"
+  if ($hooked -match "Required image model:\s*gpt-image-2.6-sunburst") {
+    Pass "prompt hook injects gpt-image-2.6-sunburst"
   } else {
-    Fail "prompt hook did not inject gpt-image-2"
+    Fail "prompt hook did not inject gpt-image-2.6-sunburst"
   }
 }
 
 $choiceHook = Join-Path $ProjectRoot ".agents\hooks\generation-choice.ps1"
 if (Test-Path -LiteralPath $choiceHook) {
   $choiceText = powershell -NoProfile -ExecutionPolicy Bypass -File $choiceHook -Short
-  if ($choiceText -match "Codex" -and $choiceText -match "gpt-image-2" -and $choiceText -match "ChatGPT") {
+  if ($choiceText -match "Codex" -and $choiceText -match "gpt-image-2.6-sunburst" -and $choiceText -match "ChatGPT") {
     Pass "generation choice hook prints standard choice"
   } else {
     Fail "generation choice hook is missing required choice text"
@@ -181,10 +181,10 @@ if (Test-Path -LiteralPath $intakeHook) {
   try {
     powershell -NoProfile -ExecutionPolicy Bypass -File $intakeHook -Request "dragon sprite with fire and ice variants" -BatchId "preflight-dragon" -Mode codex -ProjectRoot $tempRoot | Out-Null
     $promptPath = Join-Path $tempRoot "output\preflight-dragon\PROMPT.md"
-    if ((Test-Path -LiteralPath $promptPath) -and ((Get-Content -Raw -Encoding UTF8 -LiteralPath $promptPath) -match "Required image model:\s*gpt-image-2")) {
+    if ((Test-Path -LiteralPath $promptPath) -and ((Get-Content -Raw -Encoding UTF8 -LiteralPath $promptPath) -match "Required image model:\s*gpt-image-2.6-sunburst")) {
       Pass "sprite intake scaffold and prompt"
     } else {
-      Fail "sprite intake did not create a gpt-image-2 prompt scaffold"
+      Fail "sprite intake did not create a gpt-image-2.6-sunburst prompt scaffold"
     }
 
     $symphonyHook = Join-Path $ProjectRoot ".agents\hooks\symphony.ps1"

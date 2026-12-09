@@ -32,7 +32,7 @@ output/{game-or-feature}/
 BATCH.md
 - Batch purpose
 - Shared style rules
-- Required generation model: gpt-image-2
+- Required generation model: gpt-image-2.6-sunburst
 - Target game project
 - Asset list
 - Production status
@@ -46,8 +46,8 @@ REQUESTS.md
 PROMPT.md
 - Original natural-language user request
 - SpriteMake output paths
-- Required generation model: gpt-image-2
-- Copy-ready generation prompt for Codex direct or strict external gpt-image-2 generation
+- Required generation model: gpt-image-2.6-sunburst
+- Copy-ready generation prompt for Codex direct or strict external gpt-image-2.6-sunburst generation
 
 MANIFEST.md
 - Manifest paths
@@ -118,7 +118,7 @@ copied-to-game
 ```text
 - Do not store API keys in SpriteMake.
 - Do not commit API keys to batch folders.
-- Require gpt-image-2 in generation request docs.
+- Require gpt-image-2.6-sunburst in generation request docs.
 - Do not silently substitute another image model.
 - Do not make reusable docs depend on a private local source path.
 ```

@@ -49,7 +49,7 @@ python3 tools/runner/inspect_sprite.py --batch-root output/example --contract ou
 리뷰를 다시 기록해야 합니다. 절차와 필드 예시는
 `tools/runner/README.md` 및 배치 스킬의 `references/workflow.md`에 있습니다.
 
-현재 기본 흐름은 키 없는 Codex 직접 생성입니다. Codex 이미지 생성 기능으로 바로 시도하되, 모델을 `gpt-image-2`로 강제하거나 검증하지는 않습니다.
+현재 기본 흐름은 키 없는 Codex 직접 생성입니다. Codex 이미지 생성 기능으로 바로 시도하되, 모델을 `gpt-image-2.6-sunburst`로 강제하거나 검증하지는 않습니다.
 
 역할은 이것입니다.
 
@@ -72,10 +72,10 @@ SpriteMake 쪽에서 자동으로 해야 할 일:
 
 1. 요청문을 받아 `output/{적당한이름}-{날짜시간}/` batch 폴더를 만든다.
 2. `BATCH.md`, `REQUESTS.md`, `PROMPT.md`, `MANIFEST.md`, `QA.md`를 만든다.
-3. `PROMPT.md`에 output 경로와 `gpt-image-2` 생성 대상 블록을 자동으로 넣는다.
+3. `PROMPT.md`에 output 경로와 `gpt-image-2.6-sunburst` 생성 대상 블록을 자동으로 넣는다.
 4. 기본값으로 Codex 직접 생성을 진행한다.
 5. Codex 직접 생성 결과는 모델 미검증 시안으로 `generated/`에 둔다.
-6. `gpt-image-2` 엄격 생성이 필요하면 `PROMPT.md`의 프롬프트를 ChatGPT 웹이나 외부 생성 화면에 직접 입력한다.
+6. `gpt-image-2.6-sunburst` 엄격 생성이 필요하면 `PROMPT.md`의 프롬프트를 ChatGPT 웹이나 외부 생성 화면에 직접 입력한다.
 7. 받은 PNG를 `generated/`에 넣는다.
 8. QA를 통과한 PNG만 `final/`에 둔다.
 9. manifest와 animation preview tool로 실제 slicing/anchor/Y축 기준선을 확인한다.
@@ -155,7 +155,7 @@ curl -X POST "http://127.0.0.1:포트/api/batch-intake" \
 ```
 
 응답의 `batchPath`와 `promptPath`를 Claude Code에 전달하면 됩니다. `mode`는
-`codex`, `codex-setup`, `gpt-image-2`, `pending` 중 하나를 선택할 수 있고,
+`codex`, `codex-setup`, `gpt-image-2.6-sunburst`, `pending` 중 하나를 선택할 수 있고,
 기본값은 `codex`입니다. endpoint는 loopback 요청만 허용하며, 출력 경로와
 명령을 받지 않습니다.
 
@@ -249,11 +249,11 @@ SpriteMake에는 API key를 넣지 않습니다.
 ```text
 1. Codex로 바로 생성
    - API key 없이 Codex 이미지 생성 기능으로 바로 시도
-   - gpt-image-2 강제/검증은 불가
+   - gpt-image-2.6-sunburst 강제/검증은 불가
    - 결과는 generated/의 QA 대상 시안으로 보관
 
-2. gpt-image-2 엄격 생성
-   - gpt-image-2용 프롬프트를 만듦
+2. gpt-image-2.6-sunburst 엄격 생성
+   - gpt-image-2.6-sunburst용 프롬프트를 만듦
    - 실제 이미지는 ChatGPT 웹이나 외부 생성 화면에 직접 입력해야 함
 
 3. Codex로 세팅만
@@ -267,10 +267,10 @@ SpriteMake에는 API key를 넣지 않습니다.
 .\.agents\hooks\generation-choice.ps1
 ```
 
-엄격한 `gpt-image-2`를 요청했는데 현재 도구가 그 모델을 선택하거나 검증할 수 없으면 자동으로 거절하거나 대체 생성하지 않습니다. 대신 다음을 한 번 묻습니다.
+엄격한 `gpt-image-2.6-sunburst`를 요청했는데 현재 도구가 그 모델을 선택하거나 검증할 수 없으면 자동으로 거절하거나 대체 생성하지 않습니다. 대신 다음을 한 번 묻습니다.
 
 ```text
-현재 도구에서는 gpt-image-2를 고정하거나 검증할 수 없습니다.
+현재 도구에서는 gpt-image-2.6-sunburst를 고정하거나 검증할 수 없습니다.
 결과를 unverified Codex direct generation으로만 기록하고 generated/에만 보관하는 조건으로 생성할까요?
 ```
 
@@ -282,7 +282,7 @@ SpriteMake에는 API key를 넣지 않습니다.
 .\.agents\hooks\sprite-intake.ps1 -Request "{사용자 요청 원문}"
 ```
 
-`mockup.html`을 거치지 않고 직접 쓴 프롬프트는 보내기 전에 로컬 hook으로 `gpt-image-2` 블록을 붙입니다.
+`mockup.html`을 거치지 않고 직접 쓴 프롬프트는 보내기 전에 로컬 hook으로 `gpt-image-2.6-sunburst` 블록을 붙입니다.
 
 ```powershell
 "Create a sprite atlas..." | .\.agents\hooks\prompt-inject.ps1
@@ -293,8 +293,8 @@ SpriteMake에는 API key를 넣지 않습니다.
 ```text
 Generation Target:
 - Provider: OpenAI Images API
-- Required image model: gpt-image-2
-- Use gpt-image-2 for image generation or editing.
+- Required image model: gpt-image-2.6-sunburst
+- Use gpt-image-2.6-sunburst for image generation or editing.
 - Do not silently substitute another image model.
 ```
 
@@ -302,8 +302,8 @@ Generation Target:
 
 ```text
 - API key를 README, batch MD, HTML, JSON에 저장
-- gpt-image-2 요구를 빼고 이미지 생성 요청
-- gpt-image-2가 안 된다고 다른 모델로 몰래 대체
+- gpt-image-2.6-sunburst 요구를 빼고 이미지 생성 요청
+- gpt-image-2.6-sunburst가 안 된다고 다른 모델로 몰래 대체
 - 임시 로컬 source path를 reusable template에 하드코딩
 - 생성 실패본을 final asset처럼 게임 프로젝트에 복사
 ```

@@ -77,7 +77,7 @@ SpriteMake는 게임에 바로 넣을 수 있는 스프라이트를 일괄 생�
 
 > API key를 저장하거나 이미지 API를 직접 호출하는 툴이 아니라, 사용 가능한 스프라이트가 나오도록 폴더, MD 요청서, manifest, QA, 프리뷰 툴을 세팅한다.
 
-기본 운영은 키 없는 편의성을 우선합니다. Codex 세션의 이미지 생성 기능으로 바로 시도할 수 있지만, 이 경로는 `gpt-image-2`를 강제하거나 검증하지 않습니다.
+기본 운영은 키 없는 편의성을 우선합니다. Codex 세션의 이미지 생성 기능으로 바로 시도할 수 있지만, 이 경로는 `gpt-image-2.6-sunburst`를 강제하거나 검증하지 않습니다.
 
 여기서 “사용 가능하다”는 뜻은 다음 산출물이 같이 준비된다는 의미입니다.
 
@@ -109,7 +109,7 @@ SpriteMake가 하는 일:
 - 짧은 자연어 요청을 받아 적당한 batch 이름과 날짜시간이 들어간 `output/...` 폴더를 만든다.
 - batch 단위 리소스 목록을 정리한다.
 - 각 리소스의 사용처, 경로, grid, anchor, Y-axis baseline을 문서화한다.
-- `gpt-image-2`로 생성하라고 명시된 copy-ready prompt를 만든다.
+- `gpt-image-2.6-sunburst`로 생성하라고 명시된 copy-ready prompt를 만든다.
 - 키 없는 Codex 직접 생성 시도를 `generated/` 검수 대상으로 다룬다.
 - 생성된 PNG가 실제 게임에서 쓸 수 있는지 QA한다.
 - manifest와 animation preview HTML tool 템플릿을 제공한다.
@@ -119,16 +119,16 @@ SpriteMake가 하지 않는 일:
 
 - API key를 저장하거나 사용하지 않는다.
 - 이미지 생성 API를 직접 호출하지 않는다.
-- Codex 직접 생성 결과를 검증된 `gpt-image-2` 결과라고 주장하지 않는다.
+- Codex 직접 생성 결과를 검증된 `gpt-image-2.6-sunburst` 결과라고 주장하지 않는다.
 - 게임 프로젝트의 최종 production asset을 임의로 덮어쓰지 않는다.
 
 이미지 생성 모델 정책:
 
-- 엄격 생성의 기본/필수 이미지 생성 모델은 `gpt-image-2`입니다.
+- 엄격 생성의 기본/필수 이미지 생성 모델은 `gpt-image-2.6-sunburst`입니다.
 - SpriteMake는 이 모델명을 요청서와 프롬프트에 명시합니다.
 - 키 없는 기본 경로는 Codex 직접 생성입니다. 이 경우 모델은 미검증이며, 결과는 `generated/`의 시안으로만 취급합니다.
-- `gpt-image-2` 보장이 필요하면 ChatGPT 웹이나 API key가 있는 외부 생성 화면에서 `PROMPT.md`를 사용해야 합니다.
-- `gpt-image-2`를 현재 도구에서 선택하거나 검증할 수 없으면 다른 모델로 만든 결과를 조용히 엄격 생성 결과로 취급하지 않습니다. 자동 거절도 하지 말고, `unverified Codex direct generation`으로 `generated/`에만 보관하는 조건으로 계속할지 사용자에게 한 번 묻습니다. 동의한 경우에만 직접 생성합니다.
+- `gpt-image-2.6-sunburst` 보장이 필요하면 ChatGPT 웹이나 API key가 있는 외부 생성 화면에서 `PROMPT.md`를 사용해야 합니다.
+- `gpt-image-2.6-sunburst`를 현재 도구에서 선택하거나 검증할 수 없으면 다른 모델로 만든 결과를 조용히 엄격 생성 결과로 취급하지 않습니다. 자동 거절도 하지 말고, `unverified Codex direct generation`으로 `generated/`에만 보관하는 조건으로 계속할지 사용자에게 한 번 묻습니다. 동의한 경우에만 직접 생성합니다.
 
 즉, 이 프로젝트의 중심은 `폴더 세팅 + MD 요청서 + manifest + QA + preview tool`입니다.
 
@@ -432,11 +432,11 @@ Resource Request Brief:
 
 Generation Target:
 - Provider: OpenAI Images API
-- Required image model: gpt-image-2
-- Use gpt-image-2 for image generation or editing.
+- Required image model: gpt-image-2.6-sunburst
+- Use gpt-image-2.6-sunburst for image generation or editing.
 - Do not silently substitute another image model.
 - SpriteMake does not store API keys or call the API directly; this model requirement is guaranteed only by a strict external generation step.
-- Codex direct keyless generation may be used for convenience, but its model is not forced or verified as gpt-image-2.
+- Codex direct keyless generation may be used for convenience, but its model is not forced or verified as gpt-image-2.6-sunburst.
 
 Create a transparent PNG-32 RGBA sprite atlas for a game.
 

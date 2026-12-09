@@ -567,7 +567,7 @@
             </label>
             <label class="wide">
               Required Image Model
-              <input id="generation-model" type="text" value="gpt-image-2" readonly>
+              <input id="generation-model" type="text" value="gpt-image-2.6-sunburst" readonly>
             </label>
             <label class="wide">
               Asset Type
@@ -698,7 +698,7 @@
         projectRoot: "D:\\Work\\LAMDiceBot",
         referencePath: "",
         generationProvider: "OpenAI Images API",
-        generationModel: "gpt-image-2",
+        generationModel: "gpt-image-2.6-sunburst",
         animationToolPath: "tools/sprite-player.html",
         animationManifestPath: "assets/characters/player-atlas.manifest.json",
         width: 1536,
@@ -725,7 +725,7 @@
         projectRoot: "D:\\Work\\LAMDiceBot",
         referencePath: "",
         generationProvider: "OpenAI Images API",
-        generationModel: "gpt-image-2",
+        generationModel: "gpt-image-2.6-sunburst",
         animationToolPath: "tools/fx-player.html",
         animationManifestPath: "assets/fx/tile-fx-atlas.manifest.json",
         width: 1400,
@@ -851,7 +851,7 @@ Generation Target:
 - Use ${config.generationModel} for image generation or editing.
 - Do not silently substitute another image model. If ${config.generationModel} is unavailable, stop and report that the model requirement cannot be met.
 - SpriteMake does not store API keys or call the API directly; this model requirement is guaranteed only by a strict external generation step.
-- Codex direct keyless generation may be used for convenience, but its model is not forced or verified as gpt-image-2.
+- Codex direct keyless generation may be used for convenience, but its model is not forced or verified as gpt-image-2.6-sunburst.
 
 Animation Preview Tool Request:
 - Also create a local HTML animation preview/production tool for this asset.
@@ -1088,7 +1088,7 @@ Output Report:
         config.styleReference &&
         config.inGameScale
       );
-      const pathsDone = Boolean(config.projectRoot && config.path && config.generationModel === "gpt-image-2");
+      const pathsDone = Boolean(config.projectRoot && config.path && config.generationModel === "gpt-image-2.6-sunburst");
       const anchorInside = config.anchorX >= 0 &&
         config.anchorX <= config.cellW &&
         config.anchorY >= 0 &&

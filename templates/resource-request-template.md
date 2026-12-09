@@ -38,7 +38,7 @@ Resource Request Brief:
 - In-game display scale:
 - Target file path:
 - Generation provider: OpenAI Images API
-- Required image model: gpt-image-2
+- Required image model: gpt-image-2.6-sunburst
 ```
 
 Good answers are concrete:
@@ -83,7 +83,7 @@ Runtime Contract:
 - Reference roles: identity / timing-contact phases / layout geometry:
 - Asymmetric identity features and approved mirror policy:
 - Generation provider: OpenAI Images API
-- Required image model: gpt-image-2
+- Required image model: gpt-image-2.6-sunburst
 - Asset type:
 - Static image or sprite atlas:
 - Final canvas size:
@@ -121,11 +121,11 @@ Every copy-ready generation prompt should include:
 ```text
 Generation Target:
 - Provider: OpenAI Images API
-- Required image model: gpt-image-2
-- Use gpt-image-2 for image generation or editing.
+- Required image model: gpt-image-2.6-sunburst
+- Use gpt-image-2.6-sunburst for image generation or editing.
 - Do not silently substitute another image model.
 - SpriteMake does not store API keys or call the API directly; this model requirement is guaranteed only by a strict external generation step.
-- Codex direct keyless generation may be used for convenience, but its model is not forced or verified as gpt-image-2.
+- Codex direct keyless generation may be used for convenience, but its model is not forced or verified as gpt-image-2.6-sunburst.
 ```
 
 The prompt should answer both:

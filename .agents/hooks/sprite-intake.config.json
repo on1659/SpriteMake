@@ -23,7 +23,7 @@
     "choices": [
       "codex",
       "codex-setup",
-      "gpt-image-2"
+      "gpt-image-2.6-sunburst"
     ]
   },
   "note": "This documents the desired prompt-time behavior for SpriteMake agents. Codex must follow AGENTS.md or call this hook; this file alone does not make the Codex runtime execute hooks automatically."
