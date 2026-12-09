@@ -127,7 +127,8 @@ SpriteMake가 하지 않는 일:
 - 엄격 생성의 기본/필수 이미지 생성 모델은 `gpt-image-2.6-sunburst`입니다.
 - SpriteMake는 이 모델명을 요청서와 프롬프트에 명시합니다.
 - 키 없는 기본 경로는 Codex 직접 생성입니다. 이 경우 모델은 미검증이며, 결과는 `generated/`의 시안으로만 취급합니다.
-- `gpt-image-2.6-sunburst` 보장이 필요하면 ChatGPT 웹이나 API key가 있는 외부 생성 화면에서 `PROMPT.md`를 사용해야 합니다.
+- `gpt-image-2.6-sunburst` 보장이 필요하면 API key가 있는 외부 생성 화면에서 `PROMPT.md`를 사용해야 합니다. 이 모델 이름은 API 호출에만 적용됩니다.
+- ChatGPT 웹에 `PROMPT.md`를 붙여 넣으면 그때 ChatGPT가 쓰는 이미지 모델(2026-12 기준 Images 3.5)로 그려집니다. 그 결과는 `gpt-image-2.6-sunburst` 결과가 아니라 ChatGPT 웹 결과로 기록합니다.
 - `gpt-image-2.6-sunburst`를 현재 도구에서 선택하거나 검증할 수 없으면 다른 모델로 만든 결과를 조용히 엄격 생성 결과로 취급하지 않습니다. 자동 거절도 하지 말고, `unverified Codex direct generation`으로 `generated/`에만 보관하는 조건으로 계속할지 사용자에게 한 번 묻습니다. 동의한 경우에만 직접 생성합니다.
 
 즉, 이 프로젝트의 중심은 `폴더 세팅 + MD 요청서 + manifest + QA + preview tool`입니다.
@@ -434,7 +435,7 @@ Generation Target:
 - Provider: OpenAI Images API
 - Required image model: gpt-image-2.6-sunburst
 - Use gpt-image-2.6-sunburst for image generation or editing.
-- Do not silently substitute another image model.
+- Do not silently substitute another image model in API calls. ChatGPT web draws with its own current image model (Images 3.5 as of 2026-12), so record those results as ChatGPT web, not as this API model.
 - SpriteMake does not store API keys or call the API directly; this model requirement is guaranteed only by a strict external generation step.
 - Codex direct keyless generation may be used for convenience, but its model is not forced or verified as gpt-image-2.6-sunburst.
 

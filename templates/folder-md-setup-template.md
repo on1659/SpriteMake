@@ -119,7 +119,7 @@ copied-to-game
 - Do not store API keys in SpriteMake.
 - Do not commit API keys to batch folders.
 - Require gpt-image-2.6-sunburst in generation request docs.
-- Do not silently substitute another image model.
+- Do not silently substitute another image model in API calls. ChatGPT web draws with its own current image model (Images 3.5 as of 2026-12), so record those results as ChatGPT web, not as this API model.
 - Do not make reusable docs depend on a private local source path.
 ```
 

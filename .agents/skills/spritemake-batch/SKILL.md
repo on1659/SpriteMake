@@ -11,7 +11,7 @@ Use this skill to turn a short natural-language sprite request or generated PNG 
 
 SpriteMake is not an image-generation API client. Do not store API keys and do not call image generation APIs from this project.
 
-The default convenience path is Codex direct image generation without API keys. That path cannot force or verify `gpt-image-2.6-sunburst`, so treat results as unverified generated attempts until QA passes. When preparing strict external image generation requests, require OpenAI `gpt-image-2.6-sunburst`. Do not silently substitute another image model.
+The default convenience path is Codex direct image generation without API keys. That path cannot force or verify `gpt-image-2.6-sunburst`, so treat results as unverified generated attempts until QA passes. When preparing strict external image generation requests, require OpenAI `gpt-image-2.6-sunburst`. Do not silently substitute another image model in API calls. ChatGPT web draws with its own current image model (Images 3.5 as of 2026-12), so record those results as ChatGPT web, not as this API model.
 
 ## Workflow
 
@@ -78,7 +78,7 @@ Use `.agents/hooks/sprite-intake.ps1` for natural-language user requests. Use `.
 - Require `gpt-image-2.6-sunburst` in generation prompts.
 - If a prompt was not produced by `mockup.html`, run `.agents/hooks/prompt-inject.ps1` before generation handoff.
 - For Codex direct generation, do not claim the result is verified `gpt-image-2.6-sunburst`; keep it in `generated/` until QA.
-- Do not silently substitute another image model.
+- Do not silently substitute another image model in API calls. ChatGPT web draws with its own current image model (Images 3.5 as of 2026-12), so record those results as ChatGPT web, not as this API model.
 - Do not store API keys in markdown, HTML, JSON, scripts, or batch folders.
 - Keep target game paths explicit when known; if unknown, use SpriteMake output paths and leave target game paths as placeholders.
 - Do not hardcode temporary local source paths into reusable docs.

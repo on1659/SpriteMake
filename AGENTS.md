@@ -6,7 +6,7 @@ SpriteMake is a sprite production setup workspace.
 
 It is not an image-generation API client. Do not store API keys here.
 
-Default image generation requests should target OpenAI `gpt-image-2.6-sunburst`, but SpriteMake only records that requirement in prompts/docs. It does not call the API directly.
+Default image generation requests should target OpenAI `gpt-image-2.6-sunburst`, but SpriteMake only records that requirement in prompts/docs. It does not call the API directly. That model name applies to API calls only; a prompt pasted into ChatGPT web is drawn by ChatGPT's current image model (Images 3.5 as of 2026-12), so record such results as ChatGPT web.
 
 For keyless convenience, Codex may use its built-in image generation tool after the batch prompt is prepared. That path does not use API keys, but it also cannot force or verify `gpt-image-2.6-sunburst`. Treat Codex-generated images as unverified attempts under `generated/` until QA passes.
 

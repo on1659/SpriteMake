@@ -95,7 +95,7 @@ Asset:
 ```text
 Batch Rules:
 - Use `gpt-image-2.6-sunburst` for image generation/editing requests.
-- Do not silently substitute another image model. If `gpt-image-2.6-sunburst` is required but cannot be selected or verified, explain this and ask once whether to continue as `unverified Codex direct generation` stored only under `generated/`; stop only if the user declines or does not answer.
+- Do not silently substitute another image model in API calls. ChatGPT web draws with its own current image model (Images 3.5 as of 2026-12), so record those results as ChatGPT web, not as this API model. If `gpt-image-2.6-sunburst` is required but cannot be selected or verified, explain this and ask once whether to continue as `unverified Codex direct generation` stored only under `generated/`; stop only if the user declines or does not answer.
 - Keep shared style, camera angle, outline weight, lighting, and in-game scale consistent across every asset.
 - Do not change any target path after generation starts.
 - Do not change grid, row order, column order, or anchor contract per asset unless the batch request is updated.

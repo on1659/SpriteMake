@@ -1527,7 +1527,7 @@ ELSE keep in generated/ and write regeneration notes</code></pre>
             "다른 모델로 조용히 대체하지 말라는 조건을 포함한다.",
             "mockup.html을 거치지 않았다면 prompt-inject hook으로 보강한다."
           ],
-          code: "Generation Target:\n- Provider: OpenAI Images API\n- Required image model: gpt-image-2.6-sunburst\n- Do not silently substitute another image model."
+          code: "Generation Target:\n- Provider: OpenAI Images API\n- Required image model: gpt-image-2.6-sunburst\n- Do not silently substitute another image model in API calls. ChatGPT web draws with its own current image model (Images 3.5 as of 2026-12), so record those results as ChatGPT web, not as this API model."
         },
         {
           title: "PNG arrives",

@@ -243,7 +243,7 @@ Write-TextIfMissing $promptMd @(
   "- Provider: OpenAI Images API",
   "- Required image model: gpt-image-2.6-sunburst",
   "- Use gpt-image-2.6-sunburst for image generation or editing.",
-  "- Do not silently substitute another image model.",
+  "- Do not silently substitute another image model in API calls. ChatGPT web draws with its own current image model (Images 3.5 as of 2026-12), so record those results as ChatGPT web, not as this API model.",
   "- SpriteMake does not store API keys or call the API directly; this model requirement is guaranteed only by a strict external generation step.",
   "- Codex direct keyless generation may be used for convenience, but its model is not forced or verified as gpt-image-2.6-sunburst.",
   "",
