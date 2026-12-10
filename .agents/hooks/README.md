@@ -132,7 +132,7 @@ If `-Mode` is omitted, it defaults to keyless Codex direct generation:
 codex
 ```
 
-Use `-Mode gpt-image-2.6-sunburst` for strict external generation, `-Mode codex-setup` for setup-only work, or `-Mode pending` to print the standard choice question.
+Use `-Mode nano-banana` for keyless Nano Banana generation through the signed-in Antigravity CLI (`tools/runner/nano-banana-generate.js`), `-Mode gpt-image-2.6-sunburst` for strict external generation, `-Mode codex-setup` for setup-only work, or `-Mode pending` to print the standard choice question.
 
 ## prompt-inject.ps1
 
@@ -173,6 +173,7 @@ Short version:
 This prints the standard Korean choice prompt:
 
 - Codex direct: generate with Codex image tooling without API keys; model is not forced or verified as `gpt-image-2.6-sunburst`
+- Nano Banana: generate with the signed-in Antigravity CLI (`agy`) without API keys; recorded as Nano Banana
 - Strict `gpt-image-2.6-sunburst`: prepare the prompt, then the user directly enters it into ChatGPT web or another external generation environment
 - Codex setup-only: folder/MD/prompt/manifest/QA/preview setup only
 

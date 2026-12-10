@@ -18,7 +18,7 @@ The default convenience path is Codex direct image generation without API keys. 
 1. Read root `AGENTS.md`, `README.md`, and `USAGE.md`.
 2. If the user gives a short request like "draw a dragon sprite", do not ask them to rewrite it as a long template.
 3. Use `.agents/hooks/sprite-intake.ps1` to create `output/{inferred-name}-{timestamp}/`, capture the original request, and write `PROMPT.md`.
-4. Default to Codex direct generation when the user wants keyless convenience; ask only if strict `gpt-image-2.6-sunburst` or setup-only mode is unclear.
+4. Default to Codex direct generation when the user wants keyless convenience (or Nano Banana via `tools/runner/nano-banana-generate.js` when the user chooses Google's model); ask only if strict `gpt-image-2.6-sunburst` or setup-only mode is unclear.
 5. Run `.agents/hooks/symphony.ps1` when you need a board view of existing batch states or next actions.
 6. Create or update `BATCH.md`, `REQUESTS.md`, `PROMPT.md`, `MANIFEST.md`, and `QA.md`.
 7. Use `mockup.html` or the templates to refine brief, paths, atlas contract, and preview tool paths when more detail is needed.

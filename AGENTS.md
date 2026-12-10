@@ -10,6 +10,8 @@ Default image generation requests should target OpenAI `gpt-image-2.6-sunburst`,
 
 For keyless convenience, Codex may use its built-in image generation tool after the batch prompt is prepared. That path does not use API keys, but it also cannot force or verify `gpt-image-2.6-sunburst`. Treat Codex-generated images as unverified attempts under `generated/` until QA passes.
 
+Nano Banana is the second keyless path: the Google Antigravity CLI (`agy`) draws with Google's image model (it reports `gemini-nano-banana-3`) using the signed-in Google account, no API key. Run `node tools/runner/nano-banana-generate.js --batch output/{batch} --prompt PROMPT.md --out generated/{name}.png [--ref ...]`. It checks `agy login --status`, runs `agy` with `--sandbox --mode auto` (never skip permissions), saves the raw image, a `.report.md` and an `.agy.log`. Record those results as Nano Banana, not as `gpt-image-2.6-sunburst`, and keep them under `generated/` until QA passes. Google can refuse with 503 (no server capacity, retry in minutes) or 429 (account image quota used up, the log says when it resets).
+
 The purpose is to prepare game-usable sprite batches through:
 
 - folder setup
@@ -174,12 +176,17 @@ If a choice is still needed, ask:
    - 모델을 gpt-image-2.6-sunburst로 강제하거나 검증하지는 못합니다.
    - 결과물은 generated/의 검수 대상 시안으로 보고, QA 통과 전에는 final/로 옮기지 않습니다.
 
-2. gpt-image-2.6-sunburst 엄격 생성
+2. Nano Banana로 바로 생성
+   - API key 없이 로그인된 Antigravity CLI(agy)의 이미지 생성(Nano Banana 3)으로 바로 시도합니다.
+   - node tools/runner/nano-banana-generate.js 로 실행하고, 결과는 Nano Banana 생성본으로 기록합니다.
+   - 결과물은 generated/의 검수 대상 시안으로 보고, QA 통과 전에는 final/로 옮기지 않습니다.
+
+3. gpt-image-2.6-sunburst 엄격 생성
    - 제가 gpt-image-2.6-sunburst용 프롬프트를 만들어드립니다.
    - 실제 이미지는 ChatGPT 웹이나 API key가 있는 외부 생성 화면에 직접 입력해야 합니다.
    - 이 프로젝트에는 API key를 저장하거나 사용하지 않습니다.
 
-3. Codex로 세팅만
+4. Codex로 세팅만
    - 폴더, MD 요청서, 프롬프트, manifest, QA, preview tool만 세팅합니다.
    - 실제 이미지는 생성하지 않습니다.
 
@@ -188,7 +195,7 @@ If a choice is still needed, ask:
 
 You may print the same text with `.agents/hooks/generation-choice.ps1`.
 
-If the user chooses Codex direct, prepare the batch artifacts, use the prepared prompt with Codex image generation, and keep the result in or referenced from `generated/` for QA. If the user chooses strict `gpt-image-2.6-sunburst`, use `PROMPT.md` as the copy-ready prompt and explain that they must paste it into ChatGPT web or another external generation environment. If the user chooses Codex setup-only, stop after the SpriteMake artifacts are ready.
+If the user chooses Codex direct, prepare the batch artifacts, use the prepared prompt with Codex image generation, and keep the result in or referenced from `generated/` for QA. If the user chooses Nano Banana, prepare the same artifacts and run `tools/runner/nano-banana-generate.js` with the batch prompt and references. If the user chooses strict `gpt-image-2.6-sunburst`, use `PROMPT.md` as the copy-ready prompt and explain that they must paste it into ChatGPT web or another external generation environment. If the user chooses Codex setup-only, stop after the SpriteMake artifacts are ready.
 
 ### Strict model unavailable: ask before direct generation
 

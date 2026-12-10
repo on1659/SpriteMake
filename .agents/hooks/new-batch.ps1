@@ -5,7 +5,7 @@
 
   [string]$UserRequest = "",
 
-  [ValidateSet("pending", "codex", "codex-setup", "gpt-image-2.6-sunburst")]
+  [ValidateSet("pending", "codex", "nano-banana", "codex-setup", "gpt-image-2.6-sunburst")]
   [string]$GenerationMode = "codex",
 
   [string]$ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
@@ -173,6 +173,7 @@ Write-TextIfMissing $requestsMd @(
   "- Current mode: $GenerationMode",
   "- Default keyless mode is codex: generate with Codex's built-in image tool, without API keys and without a verified gpt-image-2.6-sunburst model guarantee.",
   "- If strict gpt-image-2.6-sunburst is required, use mode gpt-image-2.6-sunburst and paste the prompt into ChatGPT web or another external generation environment.",
+  "- Keyless Nano Banana mode is nano-banana: run node tools/runner/nano-banana-generate.js with the signed-in Antigravity CLI (agy); record results as Nano Banana, not as gpt-image-2.6-sunburst.",
   "- If no image should be generated yet, use mode codex-setup.",
   "- SpriteMake never stores or uses API keys.",
   "",

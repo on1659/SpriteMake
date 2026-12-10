@@ -22,6 +22,7 @@
     "default": "codex",
     "choices": [
       "codex",
+      "nano-banana",
       "codex-setup",
       "gpt-image-2.6-sunburst"
     ]

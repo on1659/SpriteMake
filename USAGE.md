@@ -155,7 +155,7 @@ curl -X POST "http://127.0.0.1:포트/api/batch-intake" \
 ```
 
 응답의 `batchPath`와 `promptPath`를 Claude Code에 전달하면 됩니다. `mode`는
-`codex`, `codex-setup`, `gpt-image-2.6-sunburst`, `pending` 중 하나를 선택할 수 있고,
+`codex`, `nano-banana`, `codex-setup`, `gpt-image-2.6-sunburst`, `pending` 중 하나를 선택할 수 있고,
 기본값은 `codex`입니다. endpoint는 loopback 요청만 허용하며, 출력 경로와
 명령을 받지 않습니다.
 
@@ -171,6 +171,33 @@ node tools/runner/request-batch.js "불과 얼음 속성의 탑승 가능한 드
 ```bash
 node tools/runner/request-batch.js "16x16 회복 포션 아이콘" codex-setup
 ```
+
+### Nano Banana로 그리기 (Codex 대신 구글 모델)
+
+Codex 대신 구글 이미지 모델(Nano Banana 3)로 그릴 수 있습니다. API key 없이
+Antigravity CLI(`agy`)에 로그인한 구글 계정의 사용 한도를 씁니다.
+
+1. 처음 한 번 로그인합니다. 다른 기기에서 로그인하려면 `agy login --no-browser` 를
+   쓰고, 나온 인증 코드를 같은 터미널에 붙여 넣습니다.
+
+```bash
+agy login
+```
+
+2. batch 를 `nano-banana` 모드로 만들고(대시보드 `준비 방식` 에서도 고를 수 있음),
+   프롬프트와 참고 그림을 넘겨 실행합니다. 경로는 batch 폴더 기준입니다.
+
+```bash
+node tools/runner/request-batch.js "16x16 회복 포션 아이콘" nano-banana
+node tools/runner/nano-banana-generate.js --batch output/{batch} --prompt PROMPT.md --out generated/potion.png --ref source/ref.png
+```
+
+- 결과: `generated/potion.png`(원본 그대로, 보통 1024×1024 투명 PNG), 다시 그린 시안은
+  `-02`·`-03`, 기록 `potion.report.md`, 로그 `potion.agy.log`.
+- `--model gemini-4-neon-low` 로 그림을 시키는 Gemini 를 낮추면 한도를 덜 씁니다(기본 medium).
+- 503 은 구글 서버 혼잡이라 몇 분 뒤 다시, 429 는 계정 그림 한도를 다 쓴 것이라 로그에 적힌 시간 뒤에 다시 합니다.
+  그림 한도는 `agy usage` 에 보이는 한도와 따로 계산됩니다.
+- 결과는 Nano Banana 생성본으로 기록하고, QA 전에는 `final/` 로 옮기지 않습니다.
 
 실시간 로그와 현재 노드 진행도는 같은 화면의 `현재 진행 노드` / `실시간 로그` 패널에서 볼 수 있습니다. 원본 로그 파일은 다음 위치에 계속 append됩니다.
 

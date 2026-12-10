@@ -6,7 +6,7 @@ const path = require("node:path");
 
 const [request, mode = "codex"] = process.argv.slice(2);
 if (!request) {
-  process.stderr.write("Usage: node tools/runner/request-batch.js \"sprite request\" [codex|codex-setup|gpt-image-2.6-sunburst|pending]\n");
+  process.stderr.write("Usage: node tools/runner/request-batch.js \"sprite request\" [codex|nano-banana|codex-setup|gpt-image-2.6-sunburst|pending]\n");
   process.exitCode = 1;
 } else {
   (async () => {

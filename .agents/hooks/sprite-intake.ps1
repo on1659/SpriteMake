@@ -3,7 +3,7 @@
 
   [string]$BatchId = "",
 
-  [ValidateSet("pending", "codex", "codex-setup", "gpt-image-2.6-sunburst")]
+  [ValidateSet("pending", "codex", "nano-banana", "codex-setup", "gpt-image-2.6-sunburst")]
   [string]$Mode = "codex",
 
   [string]$GameProjectRoot = "",
@@ -132,6 +132,9 @@ Write-Host "- Generation mode: $Mode"
 if ($Mode -eq "codex") {
   Write-Host "- Codex direct: use the Codex image generation tool; model is not forced or verified as gpt-image-2.6-sunburst"
   Write-Host "- Save or reference the generated attempt under generated/ before QA"
+} elseif ($Mode -eq "nano-banana") {
+  Write-Host "- Nano Banana: node tools/runner/nano-banana-generate.js --batch output/$resolvedBatchId --prompt PROMPT.md --out generated/{name}.png"
+  Write-Host "- Uses the signed-in Antigravity CLI (agy), no API key; results stay under generated/ until QA"
 } elseif ($Mode -eq "codex-setup") {
   Write-Host "- Codex setup-only: no image generation requested"
 } else {
